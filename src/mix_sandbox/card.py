@@ -85,7 +85,7 @@ def run(scenario: str = "kpeik2030", weather_year: int = 2018) -> None:
         ("Emisje CO₂", f"{t['co2_mt']:.0f} Mt".replace(".", ",")),
         ("Wiatr i PV", f"{t['vre_share'] * 100:.0f}%"),
         ("Obcięcia OZE", f"{t['curtail_twh']:.1f} TWh".replace(".", ",")),
-        ("Niedobór", f"{t['ens_twh'] * 1000:.0f} GWh w {t['ens_hours']} h"),
+        ("Niedobór", f"{t['ens_twh'] * 1000:.0f} GWh w {t['ens_hours']} h" if t["ens_hours"] else "brak"),
     ]
     for i, (label, value) in enumerate(stats):
         y = 0.62 - i * 0.14

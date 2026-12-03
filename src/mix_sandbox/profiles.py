@@ -108,7 +108,8 @@ class FitStats:
 
 
 def _era5(kind: str) -> dict[str, pd.DataFrame]:
-    cfg = tomllib.load(open(CONFIG_DIR / "era5_points.toml", "rb"))
+    with open(CONFIG_DIR / "era5_points.toml", "rb") as f:
+        cfg = tomllib.load(f)
     return {p["name"]: (p, pd.read_parquet(ERA5_DIR / f"{kind}_{p['name']}.parquet")) for p in cfg[kind]}
 
 

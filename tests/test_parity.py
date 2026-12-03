@@ -48,12 +48,14 @@ def test_js_matches_python(js_results, index):
     weather = None if case["weather"] == "pse" else case["weather"]
     py = model.simulate(site_data.load_profiles(weather), case["scenario"], case["assumptions"])
     js = js_results[index]
+    # JSON carries doubles exactly (shortest round-trip form), so the comparison is exact, hour by hour and for
+    # the yearly totals
     for key in model.SERIES:
         a = np.asarray(js["hourly"][key])
         b = py.hourly[key]
-        assert np.allclose(a, b, rtol=1e-9, atol=1e-6), f"{key}: max diff {np.abs(a - b).max()}"
+        assert np.array_equal(a, b), f"{key}: max diff {np.abs(a - b).max()}"
     for key, value in py.totals.items():
-        assert js["totals"][key] == pytest.approx(value, rel=1e-9, abs=1e-9), key
+        assert js["totals"][key] == value, key
 
 
 def test_js_is_fast_enough(js_results):

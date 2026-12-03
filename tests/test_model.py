@@ -2,9 +2,10 @@ import math
 
 import numpy as np
 import pytest
-from conftest import SINKS, SUPPLY, synthetic_profiles
 
 from mix_sandbox import model
+
+from conftest import SINKS, SUPPLY, synthetic_profiles
 
 SCENARIOS = {
     "base": {},
@@ -93,7 +94,8 @@ def test_merit_order_is_sorted_and_complete(today, assumptions):
     for tech in model.THERMAL:
         mine = [b for b in blocks if b.tech == tech]
         assert len(mine) == n
-        assert sum(b.capacity for b in mine) == pytest.approx(today[tech] * 1000 * assumptions["tech"][tech]["availability"])
+        expected = today[tech] * 1000 * assumptions["tech"][tech]["availability"]
+        assert sum(b.capacity for b in mine) == pytest.approx(expected)
 
 
 def test_price_follows_marginal_block(profiles, today, assumptions):

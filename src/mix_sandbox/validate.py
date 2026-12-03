@@ -109,7 +109,6 @@ def calibrate() -> None:
     """Grid search of import price / availability and export availability against the 2025 exchange volumes,
     curtailment and the RCE price; prints the best combinations."""
     ref = profiles.reference_year()
-    rce = pd.read_parquet(INTERIM_DIR / "rce_hourly.parquet")["rce_pln"].reindex(ref.index)
     prof, scen = measured_inputs(ref)
     base = model_assumptions()
     red = float((ref["pv_redispatch"] + ref["wind_redispatch"]).sum()) / 1e6

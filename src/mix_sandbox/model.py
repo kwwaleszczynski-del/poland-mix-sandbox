@@ -10,8 +10,10 @@ Each hour:
      can; rule "peak": shaves the highest net load until the next surplus, at most 24 h ahead), then thermal
      blocks and imports are dispatched by short-run marginal cost; what is left is energy not served (ENS).
 
-The price approximation is the marginal cost of the last block used, a fixed negative price when wind and PV are
-curtailed, zero in other surplus hours and a scarcity price when demand is not served.
+The price approximation is the marginal cost of the last block used (when storage alone covers the deficit, the
+cost of the block it displaces), fixed prices in surplus hours (``prices.curtailment_pln_mwh`` when wind and PV
+are curtailed, ``prices.surplus_pln_mwh`` otherwise: 0 and 280 PLN/MWh in config/assumptions.toml) and a scarcity
+price when demand is not served.
 
 Usage:
     result = simulate(profiles, scenario, assumptions)
@@ -235,17 +237,19 @@ def simulate(profiles: dict[str, np.ndarray], scenario: dict, a: dict) -> Result
 
 
 def totals(h: dict[str, np.ndarray], demand: np.ndarray, soc0: float, soc_end: float) -> dict[str, float]:
-    twh = {f"{k}_twh": float(h[k].sum()) / 1e6 for k in ENERGY}
-    load = float(demand.sum())
+    # sequential sums, as in model.js, so that the yearly totals match the browser to the last bit
+    twh = {f"{k}_twh": seq_sum(h[k]) / 1e6 for k in ENERGY}
+    load = seq_sum(demand)
     vre = twh["pv_twh"] + twh["wind_on_twh"] + twh["wind_off_twh"]
+    co2 = seq_sum(h["co2"])
     return {
         **twh,
         "demand_twh": load / 1e6,
         "vre_share": vre / (load / 1e6),
-        "co2_mt": float(h["co2"].sum()) / 1e6,
-        "co2_g_kwh": float(h["co2"].sum()) / load * 1e3,
-        "price_mean": float(h["price"].mean()),
-        "price_load_weighted": float((h["price"] * demand).sum() / load),
+        "co2_mt": co2 / 1e6,
+        "co2_g_kwh": co2 / load * 1e3,
+        "price_mean": seq_sum(h["price"]) / len(demand),
+        "price_load_weighted": seq_sum(h["price"] * demand) / load,
         "hours_price_le_0": int((h["price"] <= 0).sum()),
         "surplus_hours": int((h["surplus"] > 1e-6).sum()),
         "curtail_hours": int((h["curtail"] > 1e-6).sum()),

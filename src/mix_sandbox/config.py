@@ -43,10 +43,7 @@ def model_assumptions() -> dict:
     tech = {}
     for name in ("lignite", "hard_coal", "gas"):
         t = a["tech"][name]
-        if "fuel_eur_mwh_th" in t:
-            fuel_pln_gj = t["fuel_eur_mwh_th"] * eur / 3.6
-        else:
-            fuel_pln_gj = t["fuel_pln_gj"]
+        fuel_pln_gj = t["fuel_eur_mwh_th"] * eur / 3.6 if "fuel_eur_mwh_th" in t else t["fuel_pln_gj"]
         tech[name] = {
             "availability": t["availability"],
             "eff_best": t["eff_best"],

@@ -19,7 +19,7 @@ const CONTROLS = [
   ] },
   { group: "Magazyny energii", items: [
     { key: "storage_gw", url: "sgw", label: "Moc magazynów", unit: "GW", min: 0, max: 50, step: 0.1, color: "--c-storage" },
-    { key: "storage_gwh", url: "sgwh", label: "Pojemność magazynów", unit: "GWh", min: 0, max: 300, step: 0.5, color: "--c-storage" },
+    { key: "storage_gwh", url: "sgwh", label: "Pojemność magazynów", unit: "GWh", min: 0, max: 300, step: 0.1, color: "--c-storage" },
   ] },
   { group: "Połączenia transgraniczne", items: [
     { key: "import_gw", url: "imp", label: "Import, limit", unit: "GW", min: 0, max: 15, step: 0.1, color: "--c-import" },

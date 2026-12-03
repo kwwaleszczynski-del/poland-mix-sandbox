@@ -63,7 +63,7 @@ def load_point(point: Point, variables: list[str], start: str, end: str, *, kind
     log.info("ERA5 %s/%s (%.2f, %.2f) %s..%s, weight %.0f", kind, point.name, point.lat, point.lon, start, end,
              weight)
     http = session or requests.Session()
-    for attempt in range(4):
+    for _attempt in range(4):
         response = http.get(URL, params=params, timeout=180)
         if response.status_code == 429:
             # a daily limit cannot be waited out here; minute/hour limits can

@@ -36,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     p_sim.add_argument("--weather-year", default=None, help="weather year (default: the reference year)")
     p_sim.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE", help="override scenario parameters")
     p_sim.add_argument("--presets", action="store_true",
-                       help="run every preset on every weather year and write results/presets*.csv")
+                       help="run every preset and its sensitivities on every weather year, write results/presets*.csv")
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
